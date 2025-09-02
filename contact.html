@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt - Sportcentrum FACTORY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Základní styly a proměnné */
+        :root {
+            --primary: #d87708;
+            --primary-dark: #b67709;
+            --secondary: #2c2c2c;
+            --dark: #151515;
+            --darker: #0f0f0f;
+            --light: #f5f5f5;
+            --gray: #252525;
+            --gray-light: #3a3a3a;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header a navigace */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo span {
+            color: var(--light);
+            font-weight: 300;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-list li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        .nav-list a {
+            color: var(--light);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-list a.active {
+            color: var(--primary);
+        }
+
+        .nav-list a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-list a:hover:after, .nav-list a.active:after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+        }
+
+        /* Hero sekce */
+        .hero {
+            height: 60vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/sportscentrumfactory2.jpg');
+            background-size: cover;
+            background-position: center;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            text-align: center;
+            padding: 0 20px;
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Sekce kontaktu */
+        .contact-section {
+            padding: 100px 0;
+            background: var(--darker);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .contact-info {
+            background: var(--gray);
+            padding: 40px;
+            border-radius: 5px;
+            border: 1px solid var(--gray-light);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .contact-info.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            border: 1px solid var(--primary);
+        }
+
+        .contact-icon i {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .contact-text {
+            flex: 1;
+        }
+
+        .contact-text h4 {
+            color: var(--light);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .contact-text p {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+        }
+
+        .social-contact {
+            margin-top: 30px;
+        }
+
+        .social-contact h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: 1px solid var(--primary);
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .social-icons i {
+            font-size: 1.2rem;
+            color: var(--light);
+        }
+
+        .contact-form {
+            background: var(--gray);
+            padding: 40px;
+            border-radius: 5px;
+            border: 1px solid var(--gray-light);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .contact-form.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .contact-form h3 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--dark);
+            border: 1px solid var(--gray-light);
+            color: var(--light);
+            border-radius: 3px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            border-radius: 3px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-button:hover {
+            background: var(--primary-dark);
+        }
+
+        .map-container {
+            margin-top: 60px;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid var(--gray-light);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease 0.4s;
+            height: 450px;
+        }
+
+        .map-container.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .closing-message {
+            text-align: center;
+            margin-top: 60px;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease 0.6s;
+        }
+
+        .closing-message.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .closing-message p {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .closing-message h3 {
+            font-size: 1.8rem;
+            color: var(--light);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid var(--gray);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 2px;
+            background: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .social-links i {
+            font-size: 1.2rem;
+            color: var(--light);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Animace */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responzivita */
+        @media (max-width: 1100px) {
+            .nav-list li {
+                margin-left: 15px;
+            }
+            
+            .nav-list a {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .nav-list {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--darker);
+                width: 280px;
+                height: calc(100vh - 70px);
+                padding: 40px 20px;
+                transition: var(--transition);
+                border-left: 1px solid var(--gray);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            .nav-list.active {
+                right: 0;
+            }
+            
+            .nav-list li {
+                margin: 15px 0;
+            }
+            
+            .nav-list a {
+                font-size: 1rem;
+                padding: 10px 0;
+                display: block;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-info, .contact-form {
+                padding: 25px;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .map-container {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .contact-icon i {
+                font-size: 1rem;
+            }
+            
+            .social-icons a {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header s navigací -->
+    <header>
+        <div class="container header-container">
+            <img src="images/logo.gif" alt="" class="logo">
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-list" id="navList">
+                <li><a href="index.html">Domů</a></li>
+                <li><a href="services.html">Naše služby</a></li>
+                <li><a href="events.html">Akce</a></li>
+                <li><a href="reservation.html">Rezervace & ceník</a></li>
+                <li><a href="gallery.html">Galerie</a></li>
+                <li><a href="lectors.html" >Lektoři</a></li>
+                <li><a href="contact.html" class="active">Kontakt</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero sekce -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Kontakt</h1>
+            <p>Navštivte nás nebo nás kontaktujte, rádi vám odpovíme na vaše dotazy</p>
+        </div>
+    </section>
+
+    <!-- Sekce kontaktu -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kde nás najdete</h2>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info" id="contactInfo">
+                    <h3>Kontaktní informace</h3>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Adresa</h4>
+                                <p>Bezručovo náměstí 440, 783 91 Uničov<br>(vchod z ulice Malé Novosady)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Telefon</h4>
+                                <p>+420 722 53 53 53</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>info@sportcentrumfactory.cz</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Web</h4>
+                                <p>www.sportcentrumfactory.cz</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-contact">
+                        <h4>Sledujte nás</h4>
+                        <div class="social-icons">
+                            <a href="https://www.instagram.com/sportcentrumfactory/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/SportcentrumFactory" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form" id="contactForm">
+                    <h3>Napište nám</h3>
+                    <form id="contactFormElement">
+                        <div class="form-group">
+                            <label for="name">Jméno a příjmení</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Zpráva</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-button">Odeslat zprávu</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="map-container" id="mapContainer">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2572.091054287052!2d17.11784731570937!3d49.84959637939818!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47129f2b57f7b1c9%3A0x80b8c1c8c5b5b5b5!2sBezru%C4%8Dovo%20n%C3%A1m%C4%9Bst%C3%AD%20440%2C%20783%2091%20Uni%C4%8Dov!5e0!3m2!1scs!2scz!4v1620000000000!5m2!1scs!2scz" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            
+            <div class="closing-message" id="closingMessage">
+                <p>Těšíme se na Vás</p>
+                <h3>Tým Sportcentra FACTORY</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.instagram.com/sportcentrumfactory/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/SportcentrumFactory" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                
+            </div>
+            
+            <p>Rezervujte si svůj trénink ještě dnes<br>Tým Sportcentra FACTORY</p>
+            
+            <div class="copyright">
+                &copy; 2025 Sportcentrum FACTORY. Všechna práva vyhrazena. <br>
+                Web Vytvořen <a href="https://kejha-dev-moderni-weby.onrender.com/">Kejha.dev</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobilní menu
+        const hamburger = document.getElementById('hamburger');
+        const navList = document.getElementById('navList');
+        
+        hamburger.addEventListener('click', () => {
+            navList.classList.toggle('active');
+            hamburger.innerHTML = navList.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Odeslání formuláře
+        const contactForm = document.getElementById('contactFormElement');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Zde by byl kód pro odeslání formuláře
+                alert('Děkujeme za vaši zprávu! Brzy vás budeme kontaktovat.');
+                contactForm.reset();
+            });
+        }
+
+        // Animace při scrollování
+        function animateOnScroll() {
+            const elements = [
+                { element: document.getElementById('contactInfo'), offset: 100 },
+                { element: document.getElementById('contactForm'), offset: 100 },
+                { element: document.getElementById('mapContainer'), offset: 100 },
+                { element: document.getElementById('closingMessage'), offset: 100 }
+            ];
+
+            elements.forEach(item => {
+                if (item.element) {
+                    const elementTop = item.element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementTop < windowHeight - item.offset) {
+                        item.element.classList.add('animated');
+                    }
+                }
+            });
+        }
+
+        // Spuštění animací při načtení a scrollování
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>

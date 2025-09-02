@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie - Sportcentrum FACTORY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Základní styly a proměnné */
+        :root {
+            --primary: #d87708;
+            --primary-dark: #b67709;
+            --secondary: #2c2c2c;
+            --dark: #151515;
+            --darker: #0f0f0f;
+            --light: #f5f5f5;
+            --gray: #252525;
+            --gray-light: #3a3a3a;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header a navigace */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo span {
+            color: var(--light);
+            font-weight: 300;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-list li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        .nav-list a {
+            color: var(--light);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-list a.active {
+            color: var(--primary);
+        }
+
+        .nav-list a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-list a:hover:after, .nav-list a.active:after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+        }
+
+        /* Hero sekce */
+        .hero {
+            height: 60vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/gallery.jpg');
+            background-size: cover;
+            background-position: center;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            text-align: center;
+            padding: 0 20px;
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Sekce galerie */
+        .gallery-section {
+            padding: 100px 0;
+            background: var(--darker);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 5px;
+            overflow: hidden;
+            height: 250px;
+            background: var(--gray);
+            border: 1px solid var(--gray-light);
+            transition: var(--transition);
+            transform: translateY(50px);
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .gallery-item.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.05);
+        }
+
+        .view-more {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .view-more-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 3px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .view-more-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow: auto;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.show {
+            display: flex;
+            opacity: 1;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            color: var(--light);
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 2001;
+            background: rgba(0, 0, 0, 0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-close:hover {
+            color: var(--primary);
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+            z-index: 2001;
+        }
+
+        .lightbox-btn {
+            color: var(--light);
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(0, 0, 0, 0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-btn:hover {
+            color: var(--primary);
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .lightbox-caption {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: var(--light);
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid var(--gray);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 2px;
+            background: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .social-links i {
+            font-size: 1.2rem;
+            color: var(--light);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Animace */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responzivita */
+        @media (max-width: 1100px) {
+            .nav-list li {
+                margin-left: 15px;
+            }
+            
+            .nav-list a {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .nav-list {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--darker);
+                width: 280px;
+                height: calc(100vh - 70px);
+                padding: 40px 20px;
+                transition: var(--transition);
+                border-left: 1px solid var(--gray);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            .nav-list.active {
+                right: 0;
+            }
+            
+            .nav-list li {
+                margin: 15px 0;
+            }
+            
+            .nav-list a {
+                font-size: 1rem;
+                padding: 10px 0;
+                display: block;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-item {
+                height: 200px;
+            }
+            
+            .lightbox-btn {
+                font-size: 2rem;
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .lightbox-img {
+                max-width: 95%;
+            }
+            
+            .lightbox-content {
+                padding: 20px;
+            }
+            
+            .lightbox-btn {
+                font-size: 1.5rem;
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header s navigací -->
+    <header>
+        <div class="container header-container">
+            <img src="images/logo.gif" alt="" class="logo">
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-list" id="navList">
+                <li><a href="index.html">Domů</a></li>
+                <li><a href="services.html">Naše služby</a></li>
+                <li><a href="events.html">Akce</a></li>
+                <li><a href="reservation.html">Rezervace & ceník</a></li>
+                <li><a href="gallery.html" class="active">Galerie</a></li>
+                <li><a href="lectors.html">Lektoři</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero sekce -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Galerie</h1>
+            <p>Prohlédněte si prostory a vybavení našeho sportovního centra</p>
+        </div>
+    </section>
+
+    <!-- Sekce galerie -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fotogalerie</h2>
+            </div>
+            
+            <div class="gallery-grid">
+               <div class="gallery-item">
+    <img src="images/fotogalerie/dsc_5599.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_5602.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/f28a2790-239c-47cb-83d6-c72efe0091c0.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/fotografie_2020-02-06_07.17.29_pm.jpeg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/fotografie_2020-02-06_07.51.55_pm.jpeg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/fotografie_2020-02-06_07.52.06_pm.jpeg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_8763.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_8767.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_8769.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_8771.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_8925.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_8929.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_8945.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_8955.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_8965.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_8970.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_8974.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_8988.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_9008.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_9022.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_9031.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_9043.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/img_9049.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+
+<div class="gallery-item">
+    <img src="images/fotogalerie/2eeec8a4-44f3-4b71-a766-c6c63b506304.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/bosu_1_foto.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/bosu_2_foto.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/bosu_foto.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/d3s_7414.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0135.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0137.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0139.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0140.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0141.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0144.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0145.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0146.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0147.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0148.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0149.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0150.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0151.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0152.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0602.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0617.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0618.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0619.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0634 copy.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0634.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0636 copy.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0636.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0638 copy.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0638.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0646.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0648.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0677.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0678.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0681.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0714.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0715.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0719.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0721.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0732.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0738.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0955.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_0962.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_5587.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+<div class="gallery-item">
+    <img src="images/fotogalerie/dsc_5593.jpg" alt="Sportcentrum FACTORY" class="gallery-image">
+</div>
+
+            
+            
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <div class="lightbox-nav">
+            <div class="lightbox-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></div>
+            <div class="lightbox-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></div>
+        </div>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-img" id="lightboxImg">
+        </div>
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.instagram.com/sportcentrumfactory/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/SportcentrumFactory" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            </div>
+            
+            <p>Rezervujte si svůj trénink ještě dnes<br>Tým Sportcentra FACTORY</p>
+            
+            <div class="copyright">
+                &copy; 2025 Sportcentrum FACTORY. Všechna práva vyhrazena. <br>
+                Web Vytvořen <a href="https://kejha-dev-moderni-weby.onrender.com/">Kejha.dev</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobilní menu
+        const hamburger = document.getElementById('hamburger');
+        const navList = document.getElementById('navList');
+        
+        hamburger.addEventListener('click', () => {
+            navList.classList.toggle('active');
+            hamburger.innerHTML = navList.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        let currentImageIndex = 0;
+        
+        // Otevření lightboxu
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentImageIndex = index;
+                updateLightboxImage();
+                lightbox.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Aktualizace zobrazení v lightboxu
+        function updateLightboxImage() {
+            const imageSrc = galleryItems[currentImageIndex].querySelector('.gallery-image').src;
+            const imageAlt = galleryItems[currentImageIndex].querySelector('.gallery-image').alt;
+            
+            lightboxImg.src = imageSrc;
+            lightboxCaption.textContent = imageAlt;
+        }
+        
+        // Navigace v lightboxu
+        function showNextImage() {
+            currentImageIndex = (currentImageIndex + 1) % galleryItems.length;
+            updateLightboxImage();
+        }
+        
+        function showPrevImage() {
+            currentImageIndex = (currentImageIndex - 1 + galleryItems.length) % galleryItems.length;
+            updateLightboxImage();
+        }
+        
+        // Event listeners pro navigaci
+        nextBtn.addEventListener('click', showNextImage);
+        prevBtn.addEventListener('click', showPrevImage);
+        
+        // Klávesové zkratky
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('show')) return;
+            
+            if (e.key === 'ArrowRight') {
+                showNextImage();
+            } else if (e.key === 'ArrowLeft') {
+                showPrevImage();
+            } else if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+        
+        // Zavření lightboxu
+        function closeLightbox() {
+            lightbox.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+        
+        lightboxClose.addEventListener('click', closeLightbox);
+        
+        // Zavření lightboxu kliknutím mimo obrázek
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Animace při scrollování
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.gallery-item');
+            
+            elements.forEach(item => {
+                const elementTop = item.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    item.classList.add('animated');
+                }
+            });
+        }
+
+        // Spuštění animací při načtení a scrollování
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lektoři - Sportcentrum FACTORY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Základní styly a proměnné */
+        :root {
+            --primary: #d87708;
+            --primary-dark: #b67709;
+            --secondary: #2c2c2c;
+            --dark: #151515;
+            --darker: #0f0f0f;
+            --light: #f5f5f5;
+            --gray: #252525;
+            --gray-light: #3a3a3a;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header a navigace */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo span {
+            color: var(--light);
+            font-weight: 300;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-list li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        .nav-list a {
+            color: var(--light);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-list a.active {
+            color: var(--primary);
+        }
+
+        .nav-list a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-list a:hover:after, .nav-list a.active:after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+        }
+
+        /* Hero sekce */
+        .hero {
+            height: 60vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("images/lectors.jpg");
+            background-size: cover;
+            background-position: center;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            text-align: center;
+            padding: 0 20px;
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Sekce lektorů */
+        .trainers-section {
+            padding: 100px 0;
+            background: var(--darker);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            text-align: center;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .intro-text.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .trainer-card {
+            background: var(--gray);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+            transform: translateY(50px);
+            opacity: 0;
+        }
+
+        .trainer-card.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .trainer-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+.trainer-image img {
+    width: 100%; /* zmenší obrázok na 80% šírky kontajnera */
+    height: 350px; /* zachová proporcie */
+    object-fit: cover; /* pekne orezáva, ak je potrebné */
+}
+
+
+        .trainer-image i {
+            font-size: 5rem;
+            color: var(--primary);
+            opacity: 0.7;
+        }
+
+        .trainer-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .trainer-name {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .trainer-role {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .trainer-specialties {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .specialty-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .specialty {
+            background: var(--primary);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .contact-trainers {
+            text-align: center;
+            margin-top: 60px;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .contact-trainers.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .contact-trainers p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 3px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .contact-button:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid var(--gray);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 2px;
+            background: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .social-links i {
+            font-size: 1.2rem;
+            color: var(--light);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Animace */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responzivita */
+        @media (max-width: 1100px) {
+            .nav-list li {
+                margin-left: 15px;
+            }
+            
+            .nav-list a {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .trainers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .nav-list {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--darker);
+                width: 280px;
+                height: calc(100vh - 70px);
+                padding: 40px 20px;
+                transition: var(--transition);
+                border-left: 1px solid var(--gray);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            .nav-list.active {
+                right: 0;
+            }
+            
+            .nav-list li {
+                margin: 15px 0;
+            }
+            
+            .nav-list a {
+                font-size: 1rem;
+                padding: 10px 0;
+                display: block;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .trainers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .trainer-image {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .trainer-content {
+                padding: 20px;
+            }
+            
+            .specialty-list {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header s navigací -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">FACTORY<span> | SPORT</span></a>
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-list" id="navList">
+                <li><a href="index.html">Domů</a></li>
+                <li><a href="services.html">Naše služby</a></li>
+                <li><a href="events.html">Akce</a></li>
+                <li><a href="reservation.html">Rezervace & ceník</a></li>
+                <li><a href="gallery.html">Galerie</a></li>
+                <li><a href="lectors.html" class="active">Lektoři</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero sekce -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Lektoři</h1>
+            <p>Poznejte náš tým profesionálních lektorů a trenérů</p>
+        </div>
+    </section>
+
+    <!-- Sekce lektorů -->
+    <section class="trainers-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Náš tým lektorů</h2>
+            </div>
+            
+            <div class="intro-text" id="introText">
+                <p>Ve sportcentru FACTORY se Vám bude věnovat obsluha sportcentra a zkušení lektoři. Naši profesionálové Vám rádi pomohou dosáhnout Vašich fitness cílů a poskytnou veškeré potřebné rady a podporu.</p>
+            </div>
+            
+            <div class="trainers-grid">
+                <!-- Veronika Jurášová -->
+                <div class="trainer-card" id="trainer1">
+                    <div class="trainer-image">
+                        <img src="images/verca.jpeg" alt="">
+                    </div>
+                    <div class="trainer-content">
+                        <h3 class="trainer-name">Veronika Jurášová</h3>
+                        <div class="trainer-role">Recepce</div>
+                        <div class="trainer-specialties">
+                            <div class="specialty-list">
+                                <span class="specialty">Recepce</span>
+                                <span class="specialty">Zákaznický servis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dominika Šínová -->
+                <div class="trainer-card" id="trainer2">
+                    <div class="trainer-image">
+                        <img src="images/foto_1.jpeg" alt="">
+                    </div>
+                    <div class="trainer-content">
+                        <h3 class="trainer-name">Dominika Šínová</h3>
+                        <div class="trainer-role">Recepce</div>
+                        <div class="trainer-specialties">
+                            <div class="specialty-list">
+                                <span class="specialty">Recepce</span>
+                                <span class="specialty">Administrativa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Jan Michalic -->
+                <div class="trainer-card" id="trainer3">
+                    <div class="trainer-image">
+                       <img src="images/honza.jpg" alt="">
+                    </div>
+                    <div class="trainer-content">
+                        <h3 class="trainer-name">Jan Michalic</h3>
+                        <div class="trainer-role">Spinning</div>
+                        <div class="trainer-specialties">
+                            <div class="specialty-list">
+                                <span class="specialty">Spinning</span>
+                                <span class="specialty">Kardio trénink</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kateřina Večeřová -->
+                <div class="trainer-card" id="trainer4">
+                    <div class="trainer-image">
+                        <img src="images/348_1.jpg" alt="">
+                    </div>
+                    <div class="trainer-content">
+                        <h3 class="trainer-name">Kateřina Večeřová</h3>
+                        <div class="trainer-role">Bosu</div>
+                        <div class="trainer-specialties">
+                            <div class="specialty-list">
+                                <span class="specialty">Bosu</span>
+                                <span class="specialty">Funkční trénink</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Magda Dragounová -->
+                <div class="trainer-card" id="trainer5">
+                    <div class="trainer-image">
+                        <img src="images/c0b9000d-b288-43ff-9859-1d7f6bec020d.jpg" alt="">
+                    </div>
+                    <div class="trainer-content">
+                        <h3 class="trainer-name">Magda Dragounová</h3>
+                        <div class="trainer-role">Kruhový trénink, Body training</div>
+                        <div class="trainer-specialties">
+                            <div class="specialty-list">
+                                <span class="specialty">Kruhový trénink</span>
+                                <span class="specialty">Body training</span>
+                                <span class="specialty">Silový trénink</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Marcela Richterová -->
+                <div class="trainer-card" id="trainer6">
+                    <div class="trainer-image">
+                        <img src="images/screenshot_20221119-094133_gallery.jpg" alt="">
+                    </div>
+                    <div class="trainer-content">
+                        <h3 class="trainer-name">Marcela Richterová</h3>
+                        <div class="trainer-role">Jumping</div>
+                        <div class="trainer-specialties">
+                            <div class="specialty-list">
+                                <span class="specialty">Jumping</span>
+                                <span class="specialty">Aerobik</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Veronika Kubilková -->
+                <div class="trainer-card" id="trainer7">
+                    <div class="trainer-image">
+                       <img src="images/foto2.jpeg" alt="">
+                    </div>
+                    <div class="trainer-content">
+                        <h3 class="trainer-name">Veronika Kubilková</h3>
+                        <div class="trainer-role">Spinning</div>
+                        <div class="trainer-specialties">
+                            <div class="specialty-list">
+                                <span class="specialty">Spinning</span>
+                                <span class="specialty">Výživové poradenství</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Jana Kubínová -->
+                <div class="trainer-card" id="trainer8">
+                    <div class="trainer-image">
+                        <img src="images/jana_foto.jpeg" alt="">
+                    </div>
+                    <div class="trainer-content">
+                        <h3 class="trainer-name">Jana Kubínová</h3>
+                        <div class="trainer-role">Kruhový trénink</div>
+                        <div class="trainer-specialties">
+                            <div class="specialty-list">
+                                <span class="specialty">Kruhový trénink</span>
+                                <span class="specialty">HIIT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Veronika Dušková -->
+                <div class="trainer-card" id="trainer9">
+                    <div class="trainer-image">
+                       <img src="images/931ed0bd-9ed5-4b24-8aab-412b74c85a5d.jpeg" alt="">
+                    </div>
+                    <div class="trainer-content">
+                        <h3 class="trainer-name">Veronika Dušková</h3>
+                        <div class="trainer-role">Jumping</div>
+                        <div class="trainer-specialties">
+                            <div class="specialty-list">
+                                <span class="specialty">Jumping</span>
+                                <span class="specialty">Dětské lekce</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-trainers" id="contactTrainers">
+                <p>Chcete se domluvit na osobní konzultaci s některým z našich lektorů?</p>
+                <a href="contact.html" class="contact-button">Kontaktujte nás</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.instagram.com/sportcentrumfactory/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/SportcentrumFactory" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                
+            </div>
+            
+            <p>Rezervujte si svůj trénink ještě dnes<br>Tým Sportcentra FACTORY</p>
+            
+            <div class="copyright">
+                &copy; 2025 Sportcentrum FACTORY. Všechna práva vyhrazena. <br>
+                Web Vytvořen <a href="https://kejha-dev-moderni-weby.onrender.com/">Kejha.dev</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobilní menu
+        const hamburger = document.getElementById('hamburger');
+        const navList = document.getElementById('navList');
+        
+       hamburger.addEventListener('click', () => {
+    navList.classList.toggle('active');
+    hamburger.innerHTML = navList.classList.contains('active') 
+        ? '<i class="fas fa-times"></i>' 
+        : '<i class="fas fa-bars"></i>';
+});
+
+
+        // Animace při scrollování
+        function animateOnScroll() {
+            const elements = [
+                { element: document.getElementById('introText'), offset: 100 },
+                { element: document.getElementById('trainer1'), offset: 100 },
+                { element: document.getElementById('trainer2'), offset: 100 },
+                { element: document.getElementById('trainer3'), offset: 100 },
+                { element: document.getElementById('trainer4'), offset: 100 },
+                { element: document.getElementById('trainer5'), offset: 100 },
+                { element: document.getElementById('trainer6'), offset: 100 },
+                { element: document.getElementById('trainer7'), offset: 100 },
+                { element: document.getElementById('trainer8'), offset: 100 },
+                { element: document.getElementById('trainer9'), offset: 100 },
+                { element: document.getElementById('contactTrainers'), offset: 100 }
+            ];
+
+            elements.forEach(item => {
+                if (item.element) {
+                    const elementTop = item.element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementTop < windowHeight - item.offset) {
+                        item.element.classList.add('animated');
+                    }
+                }
+            });
+        }
+
+        // Spuštění animací při načtení a scrollování
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>

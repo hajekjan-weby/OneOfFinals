@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akce - Sportcentrum FACTORY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Základní styly a proměnné */
+        :root {
+           --primary: #d87708;
+            --primary-dark: #b67709;
+            --secondary: #2c2c2c;
+            --dark: #151515;
+            --darker: #0f0f0f;
+            --light: #f5f5f5;
+            --gray: #252525;
+            --gray-light: #3a3a3a;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header a navigace */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo span {
+            color: var(--light);
+            font-weight: 300;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-list li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        .nav-list a {
+            color: var(--light);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-list a.active {
+            color: var(--primary);
+        }
+
+        .nav-list a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-list a:hover:after, .nav-list a.active:after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+        }
+
+        /* Hero sekce */
+        .hero {
+            height: 60vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/event.jpg');
+            background-size: cover;
+            background-position: center;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            text-align: center;
+            padding: 0 20px;
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Sekce akcí */
+        .events-section {
+            padding: 100px 0;
+            background: var(--darker);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .event-card {
+            background: var(--gray);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+            transform: translateY(50px);
+            opacity: 0;
+        }
+
+        .event-card.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--primary);
+        }
+
+        .event-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .event-card:hover .event-image img {
+            transform: scale(1.05);
+        }
+
+        .event-date {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 8px 15px;
+            border-radius: 3px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .event-content {
+            padding: 25px;
+        }
+
+        .event-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .event-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .event-info i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .event-description {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .event-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 3px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .event-button:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .newsletter {
+            background: var(--gray);
+            padding: 50px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid var(--gray-light);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .newsletter.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .newsletter h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .newsletter p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            background: var(--dark);
+            border: 1px solid var(--gray-light);
+            color: var(--light);
+            border-radius: 3px 0 0 3px;
+            outline: none;
+        }
+
+        .newsletter-button {
+            padding: 12px 25px;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            border-radius: 0 3px 3px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid var(--gray);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 2px;
+            background: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .social-links i {
+            font-size: 1.2rem;
+            color: var(--light);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Animace */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responzivita */
+        @media (max-width: 1100px) {
+            .nav-list li {
+                margin-left: 15px;
+            }
+            
+            .nav-list a {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .events-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .nav-list {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--darker);
+                width: 280px;
+                height: calc(100vh - 70px);
+                padding: 40px 20px;
+                transition: var(--transition);
+                border-left: 1px solid var(--gray);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            .nav-list.active {
+                right: 0;
+            }
+            
+            .nav-list li {
+                margin: 15px 0;
+            }
+            
+            .nav-list a {
+                font-size: 1rem;
+                padding: 10px 0;
+                display: block;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 3px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-button {
+                border-radius: 3px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .event-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header s navigací -->
+    <header>
+        <div class="container header-container">
+            <img src="images/logo.gif" alt="" class="logo">
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-list" id="navList">
+                <li><a href="index.html">Domů</a></li>
+                <li><a href="services.html">Naše služby</a></li>
+                <li><a href="events.html" class="active">Akce</a></li>
+                <li><a href="reservation.html">Rezervace & ceník</a></li>
+                <li><a href="gallery.html">Galerie</a></li>
+                <li><a href="lectors.html">Lektoři</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero sekce -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Akce</h1>
+            <p>Připojte se k našim nadcházejícím sportovním a společenským akcím</p>
+        </div>
+    </section>
+
+    <!-- Sekce akcí -->
+    <section class="events-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nadcházející akce</h2>
+            </div>
+            
+            <div class="events-grid">
+                <div class="event-card" id="event1">
+                    <div class="event-image">
+                        <div class="event-date">15. 9. 2023</div>
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="TRX výzva">
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Spinning maraton</h3>
+                        <div class="event-info">
+                            <i class="far fa-clock"></i>
+                            <span>15:00 - 18:00</span>
+                        </div>
+                        <div class="event-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Spinningový sál</span>
+                        </div>
+                        <p class="event-description">
+                            Připojte se k našemu charitativnímu spinning maratonu. Vydržte 3 hodiny na kole a podpořte místní dětský domov. Pro všechny účastníky připraveny odměny a občerstvení.
+                        </p>
+                        <a href="reservation.html" class="event-button">Rezervovat místo</a>
+                    </div>
+                </div>
+                
+                <div class="event-card" id="event2">
+                    <div class="event-image">
+                        <div class="event-date">22. 9. 2023</div>
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Workshop zdravé výživy">
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Workshop zdravé výživy</h3>
+                        <div class="event-info">
+                            <i class="far fa-clock"></i>
+                            <span>17:00 - 19:00</span>
+                        </div>
+                        <div class="event-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Sportbar</span>
+                        </div>
+                        <p class="event-description">
+                            Naučte se připravovat chutná a zdravá jídla s naší výživovou poradkyní. Součástí workshopu je ochutnávka a brožura s recepty. Kapacita omezena na 15 osob.
+                        </p>
+                        <a href="reservation.html" class="event-button">Rezervovat místo</a>
+                    </div>
+                </div>
+                
+                <div class="event-card" id="event3">
+                    <div class="event-image">
+                        <div class="event-date">30. 9. 2023</div>
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="TRX výzva">
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">TRX výzva</h3>
+                        <div class="event-info">
+                            <i class="far fa-clock"></i>
+                            <span>10:00 - 12:00</span>
+                        </div>
+                        <div class="event-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Hlavní sál</span>
+                        </div>
+                        <p class="event-description">
+                            Přijďte si vyzkoušet TRX training pod vedením našich nejzkušenějších trenérů. Akce je vhodná pro začátečníky i pokročilé. Zapojte se do výzvy a získejte speciální slevu na permanentku.
+                        </p>
+                        <a href="reservation.html" class="event-button">Rezervovat místo</a>
+                    </div>
+                </div>
+                
+                <div class="event-card" id="event4">
+                    <div class="event-image">
+                        <div class="event-date">5. 10. 2023</div>
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Jógový workshop">
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Jógový workshop</h3>
+                        <div class="event-info">
+                            <i class="far fa-clock"></i>
+                            <span>9:00 - 11:00</span>
+                        </div>
+                        <div class="event-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Wellness zóna</span>
+                        </div>
+                        <p class="event-description">
+                            Relaxační dopoledne plné jógy a meditace. Naučíme vás správné techniky dýchání a protažení celého těla. Workshop zakončíme ochutnávkou zdravých smoothie.
+                        </p>
+                       <a href="reservation.html" class="event-button">Rezervovat místo</a>
+                    </div>
+                </div>
+                
+                <div class="event-card" id="event5">
+                    <div class="event-image">
+                        <div class="event-date">14. 10. 2023</div>
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Boxerský seminář">
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Boxerský seminář</h3>
+                        <div class="event-info">
+                            <i class="far fa-clock"></i>
+                            <span>16:00 - 18:00</span>
+                        </div>
+                        <div class="event-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Boxerský sál</span>
+                        </div>
+                        <p class="event-description">
+                            Jedinečná příležitost naučit se základy boxu od profesionálního trenéra. Seminář je vhodný pro úplné začátečníky. Zapůjčíme veškeré potřebné vybavení.
+                        </p>
+                        <a href="reservation.html" class="event-button">Rezervovat místo</a>
+                    </div>
+                </div>
+                
+                <div class="event-card" id="event6">
+                    <div class="event-image">
+                        <div class="event-date">21. 10. 2023</div>
+                        <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Párty ve whirpoolu">
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Párty ve whirpoolu</h3>
+                        <div class="event-info">
+                            <i class="far fa-clock"></i>
+                            <span>19:00 - 22:00</span>
+                        </div>
+                        <div class="event-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Wellness zóna</span>
+                        </div>
+                        <p class="event-description">
+                            Relaxační večer s hudbou, míchanými nealkoholickými nápoji a příjemnou atmosférou ve vířivce. Rezervace nutná, kapacita omezena. Vstup pouze pro členy klubu.
+                        </p>
+                        <a href="reservation.html" class="event-button">Rezervovat místo</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="newsletter" id="newsletter">
+                <h3>Nenechte si ujít žádnou akci</h3>
+                <p>Přihlaste se k odběru našich novinek a buďte mezi prvními, kdo se dozví o připravovaných akcích a speciálních nabídkách.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Váš e-mail">
+                    <button type="submit" class="newsletter-button">Odebírat</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+   <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.instagram.com/sportcentrumfactory/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/SportcentrumFactory" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                
+            </div>
+            
+            <p>Rezervujte si svůj trénink ještě dnes<br>Tým Sportcentra FACTORY</p>
+            
+            <div class="copyright">
+                &copy; 2025 Sportcentrum FACTORY. Všechna práva vyhrazena. <br>
+                Web Vytvořen <a href="https://kejha-dev-moderni-weby.onrender.com/">Kejha.dev</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobilní menu
+        const hamburger = document.getElementById('hamburger');
+        const navList = document.getElementById('navList');
+        
+        hamburger.addEventListener('click', () => {
+            navList.classList.toggle('active');
+            hamburger.innerHTML = navList.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Animace při scrollování
+        function animateOnScroll() {
+            const elements = [
+                { element: document.getElementById('event1'), offset: 100 },
+                { element: document.getElementById('event2'), offset: 100 },
+                { element: document.getElementById('event3'), offset: 100 },
+                { element: document.getElementById('event4'), offset: 100 },
+                { element: document.getElementById('event5'), offset: 100 },
+                { element: document.getElementById('event6'), offset: 100 },
+                { element: document.getElementById('newsletter'), offset: 100 }
+            ];
+
+            elements.forEach(item => {
+                if (item.element) {
+                    const elementTop = item.element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementTop < windowHeight - item.offset) {
+                        item.element.classList.add('animated');
+                    }
+                }
+            });
+        }
+
+        // Spuštění animací při načtení a scrollování
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>

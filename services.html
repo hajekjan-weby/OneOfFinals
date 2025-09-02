@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naše služby - Sportcentrum FACTORY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Základní styly a proměnné */
+        :root {
+            --primary: #d87708;
+            --primary-dark: #b67709;
+            --secondary: #2c2c2c;
+            --dark: #151515;
+            --darker: #0f0f0f;
+            --light: #f5f5f5;
+            --gray: #252525;
+            --gray-light: #3a3a3a;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header a navigace */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo span {
+            color: var(--light);
+            font-weight: 300;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-list li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        .nav-list a {
+            color: var(--light);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-list a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+        .nav-list a.active {
+            color: var(--primary);
+            border-bottom: 1px solid var(--primary-dark);
+        }
+        
+
+        .nav-list a:hover:after {
+            width: 100%;
+            
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+        }
+
+        /* Hero sekce */
+        .hero {
+            height: 60vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/fitness.jpg');
+            background-size: cover;
+            background-position: center;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            text-align: center;
+            padding: 0 20px;
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Sekce služeb */
+        .services-section {
+            padding: 100px 0;
+            background: var(--darker);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            text-align: center;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .intro-text.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .service-category {
+            margin-bottom: 80px;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .service-category.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            border: 1px solid var(--primary);
+        }
+
+        .service-icon i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .service-header h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .service-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .service-text {
+            padding-right: 20px;
+        }
+
+        .service-text p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .service-features li:before {
+            content: '•';
+            color: var(--primary);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -5px;
+        }
+
+        .service-image {
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+            background-color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gray-light);
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-image-placeholder {
+            color: var(--primary);
+            font-size: 3rem;
+        }
+
+        .something-extra {
+            background: var(--gray);
+            padding: 40px;
+            border-radius: 5px;
+            margin: 60px 0;
+            border-left: 4px solid var(--primary);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .something-extra.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .something-extra h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .something-extra p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .visit-us {
+            text-align: center;
+            margin: 80px 0 40px;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .visit-us.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .visit-us p {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .visit-us h3 {
+            font-size: 2rem;
+            color: var(--light);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid var(--gray);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 2px;
+            background: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .social-links i {
+            font-size: 1.2rem;
+            color: var(--light);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Animace */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responzivita */
+        @media (max-width: 1100px) {
+            .nav-list li {
+                margin-left: 15px;
+            }
+            
+            .nav-list a {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .service-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-text {
+                padding-right: 0;
+            }
+            
+            .nav-list {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--darker);
+                width: 280px;
+                height: calc(100vh - 70px);
+                padding: 40px 20px;
+                transition: var(--transition);
+                border-left: 1px solid var(--gray);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            .nav-list.active {
+                right: 0;
+            }
+            
+            .nav-list li {
+                margin: 15px 0;
+            }
+            
+            .nav-list a {
+                font-size: 1rem;
+                padding: 10px 0;
+                display: block;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .service-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .service-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .something-extra {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .service-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header s navigací -->
+    <header>
+        <div class="container header-container">
+            <img src="images/logo.gif" alt="" class="logo">
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-list" id="navList">
+                <li><a href="index.html">Domů</a></li>
+                <li><a href="services.html" class="active">Naše služby</a></li>
+                <li><a href="events.html">Akce</a></li>
+                <li><a href="reservation.html">Rezervace & ceník</a></li>
+                <li><a href="gallery.html">Galerie</a></li>
+                <li><a href="lectors.html" >Lektoři</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero sekce -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Naše služby</h1>
+            <p>Objevte prémiové vybavení a služby, které vám nabízíme</p>
+        </div>
+    </section>
+
+    <!-- Sekce služeb -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Naše služby</h2>
+            </div>
+            
+            <div class="intro-text" id="introText">
+                <p>Sportcentrum FACTORY Vám nabízí špičkové vybavení a profesionální služby, které uspokojí i ty nejnáročnější zákazníky. Naším cílem je poskytnout vám nejen kvalitní prostředí pro sport, ale také příjemné zázemí pro relaxaci a regeneraci.</p>
+            </div>
+            
+            <div class="service-category" id="fitnessZone">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Fitness zóna</h3>
+                </div>
+                
+                <div class="service-content">
+                    <div class="service-text">
+                        <p>Naše fitness zóna je vybavena špičkovými stroji a zařízeními, pod dohledem zkušených lektorů, kteří jsou připraveni vám poskytnout rady nejen v oblasti cvičení, ale i následného strečinku.</p>
+                        
+                        <ul class="service-features">
+                            <li>Spinningový sál s koly SPINNER® PRO</li>
+                            <li>Jumpingové trampolíny</li>
+                            <li>Velký sál pro aerobic, BOSU, Flexi-Bar, Jumping, TRX</li>
+                            <li>Sál pro Fitbox (8 totemů), Kickbox, Thaibox - 4 profi boxovací pytle</li>
+                            <li>Dámská a pánská posilovna se stroji Technogym</li>
+                            <li>Kardio zóna se stroji STAR-TRAC</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-image">
+                        <div class="service-image-placeholder">
+                           <img src="images/fitness.jpg" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-category" id="wellnessZone">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Wellness zóna</h3>
+                </div>
+                
+                <div class="service-content">
+                    <div class="service-text">
+                        <p>Wellness zóna je místem nejen pro váš odpočinek a relaxaci. Naše sportovní centrum vám může nabídnout:</p>
+                        
+                        <ul class="service-features">
+                            <li>Finská sauna</li>
+                            <li>Ochlazovací bazén</li>
+                            <li>Relaxační místnost</li>
+                            <li>Whirlpool - hydromasážní vířivá vana</li>
+                            <li>Solárium ERGOLINE s klimatizací</li>
+                            <li>Dámské a pánské šatny včetně sprch a toalet</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-image">
+                        <div class="service-image-placeholder">
+                            <img src="images/event.jpg" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-category" id="bar">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-glass-martini-alt"></i>
+                    </div>
+                    <h3>Bar</h3>
+                </div>
+                
+                <div class="service-content">
+                    <div class="service-text">
+                        <p>Před sportem, po sportu nebo kdykoli jindy vás rádi uvítáme v našem baru. Bar je umístěn přímo uprostřed všeho sportovního dění, ale přitom zaručuje útulnou atmosféru vhodnou k opravdové relaxaci.</p>
+                        
+                        <ul class="service-features">
+                            <li>Kompletně vybavený bar</li>
+                            <li>Energetické a fitness doplňky</li>
+                            <li>Široký výběr nápojů</li>
+                            <li>Pohodlné posezení</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-image">
+                        <div class="service-image-placeholder">
+                            <img src="images/sportscentrumfactory2.jpg" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+           
+            
+            <div class="visit-us" id="visitUs">
+                <p>Těšíme se na Vaši návštěvu</p>
+                <h3>Tým Sportcentra FACTORY</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.instagram.com/sportcentrumfactory/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/SportcentrumFactory" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                
+            </div>
+            
+            <p>Rezervujte si svůj trénink ještě dnes<br>Tým Sportcentra FACTORY</p>
+            
+            <div class="copyright">
+                &copy; 2025 Sportcentrum FACTORY. Všechna práva vyhrazena. <br>
+                Web Vytvořen <a href="https://kejha-dev-moderni-weby.onrender.com/">Kejha.dev</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobilní menu
+        const hamburger = document.getElementById('hamburger');
+        const navList = document.getElementById('navList');
+        
+        hamburger.addEventListener('click', () => {
+            navList.classList.toggle('active');
+            hamburger.innerHTML = navList.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Animace při scrollování
+        function animateOnScroll() {
+            const elements = [
+                { element: document.getElementById('introText'), offset: 100 },
+                { element: document.getElementById('fitnessZone'), offset: 100 },
+                { element: document.getElementById('wellnessZone'), offset: 100 },
+                { element: document.getElementById('bar'), offset: 100 },
+                { element: document.getElementById('somethingExtra'), offset: 100 },
+                { element: document.getElementById('visitUs'), offset: 100 }
+            ];
+
+            elements.forEach(item => {
+                if (item.element) {
+                    const elementTop = item.element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementTop < windowHeight - item.offset) {
+                        item.element.classList.add('animated');
+                    }
+                }
+            });
+        }
+
+        // Spuštění animací při načtení a scrollování
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>

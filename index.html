@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sportcentrum FACTORY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Základní styly a proměnné */
+        :root {
+            --primary: #d87708;
+            --primary-dark: #b67709;
+            --secondary: #2c2c2c;
+            --dark: #151515;
+            --darker: #0f0f0f;
+            --light: #f5f5f5;
+            --gray: #252525;
+            --gray-light: #3a3a3a;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header a navigace */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo span {
+            color: var(--light);
+            font-weight: 300;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-list li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        .nav-list a {
+            color: var(--light);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-list a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+       .nav-list a.active {
+            color: var(--primary);
+            border-bottom: 1px solid var(--primary-dark);
+        }
+        .nav-list a:hover:after {
+            width: 100%;
+            
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+        }
+
+        /* Hero sekce se sliderem */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            height: 100%;
+            width: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.9));
+        }
+
+        .slide-1 {
+            background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+        }
+
+        .slide-2 {
+            background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+        }
+
+        .slide-3 {
+            background-image: url('images/sauna.jpg');
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 0 20px;
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 2px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 2;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .slider-dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        /* Informační sekce */
+        .info-section {
+            padding: 100px 0;
+            background: var(--darker);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .opening-hours {
+            background: var(--gray);
+            border-radius: 2px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid var(--gray-light);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .opening-hours.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .opening-hours h3 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .opening-hours h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 1px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px 30px;
+        }
+
+        .day {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            background: var(--gray);
+            border-radius: 2px;
+            padding: 35px 30px;
+            text-align: center;
+            border: 1px solid var(--gray-light);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .contact-card.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .contact-card i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .contact-card p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .description {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-align: center;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease 0.4s;
+        }
+
+        .description.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notice {
+            background: var(--gray);
+            border-left: 3px solid var(--primary);
+            padding: 25px;
+            margin: 40px 0;
+            border-radius: 0 2px 2px 0;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease 0.6s;
+        }
+
+        .notice.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notice p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease 0.8s;
+        }
+
+        .cards.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .card {
+            background: var(--gray);
+            padding: 15px 25px;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--gray-light);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+        }
+
+        .card i {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .card span {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid var(--gray);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 2px;
+            background: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .social-links i {
+            font-size: 1.2rem;
+            color: var(--light);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Animace */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responzivita */
+        @media (max-width: 1100px) {
+            .nav-list li {
+                margin-left: 15px;
+            }
+            
+            .nav-list a {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-list {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--darker);
+                width: 280px;
+                height: calc(100vh - 70px);
+                padding: 40px 20px;
+                transition: var(--transition);
+                border-left: 1px solid var(--gray);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            .nav-list.active {
+                right: 0;
+            }
+            
+            .nav-list li {
+                margin: 15px 0;
+            }
+            
+            .nav-list a {
+                font-size: 1rem;
+                padding: 10px 0;
+                display: block;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .opening-hours, .contact-card {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+            
+            .hours-grid {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+            
+            .cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header s navigací -->
+    <header>
+        <div class="container header-container">
+            <img src="images/logo.gif" alt="" class="logo">
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-list" id="navList">
+                <li><a href="index.html" class="active">Domů</a></li>
+                <li><a href="services.html">Naše služby</a></li>
+                <li><a href="events.html">Akce</a></li>
+                <li><a href="reservation.html">Rezervace & ceník</a></li>
+                <li><a href="gallery.html">Galerie</a></li>
+                <li><a href="lectors.html" >Lektoři</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero sekce se sliderem -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="slide slide-1 active">
+                <div class="hero-content">
+                    <h1>Vítáme Vás ve sportcentru FACTORY</h1>
+                    <p>Prémiové fitness centrum pro náročné sportovce</p>
+                    <a href="reservation.html" class="btn">Rezervovat trénink</a>
+                </div>
+            </div>
+            <div class="slide slide-2">
+                <div class="hero-content">
+                    <h1>Moderní vybavení</h1>
+                    <p>Nejnovější fitness technologie pro maximální výsledky</p>
+                    <a href="gallery.html" class="btn">Prohlédnout vybavení</a>
+                </div>
+            </div>
+            <div class="slide slide-3">
+                <div class="hero-content">
+                    <h1>Profesionální trenéři</h1>
+                    <p>Osobní přístup a odborné vedení</p>
+                    <a href="lectors.html" class="btn">Seznam trenérů</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slider-nav">
+            <div class="slider-dot active" data-slide="0"></div>
+            <div class="slider-dot" data-slide="1"></div>
+            <div class="slider-dot" data-slide="2"></div>
+        </div>
+    </section>
+
+    <!-- Informační sekce -->
+    <section class="info-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Otevírací doba a kontakty</h2>
+            </div>
+            
+            <div class="opening-hours" id="openingHours">
+                <h3>Otevírací doba do 31.8.</h3>
+                <div class="hours-grid">
+                    <span class="day">Po</span>
+                    <span>09:00 - 20:00</span>
+                    
+                    <span class="day">Út</span>
+                    <span>11:00 - 19:00</span>
+                    
+                    <span class="day">St</span>
+                    <span>09:00 - 20:00</span>
+                    
+                    <span class="day">Čt</span>
+                    <span>11:00 - 19:00</span>
+                    
+                    <span class="day">Pá</span>
+                    <span>09:00 - 20:00</span>
+                    
+                    <span class="day">So</span>
+                    <span>Zavřeno</span>
+                    
+                    <span class="day">Ne</span>
+                    <span>10:00 - 17:00</span>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-card" id="contactCard1">
+                    <i class="fas fa-phone"></i>
+                    <h3>Rezervace a dotazy</h3>
+                    <p>mob.: +420 722 53 53 53</p>
+                </div>
+                
+                <div class="contact-card" id="contactCard2">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>mail: info@sportcentrumfactory.cz</p>
+                </div>
+            </div>
+            
+            <div class="description" id="description">
+                <p>Nabízíme Vám širokou škálu služeb, které plně pokrývají veškeré potřeby toho nejnáročnějšího zákazníka. Možná jste zkušený návštěvník fitness centra, možná však se cvičením právě začínáte. Konzultace, vedení a rady jsou jednou z věcí, se kterou Vám velmi rádi pomůžeme.</p>
+                <p>Tým zaměstnanců sportovního centra je vždy připraven zajistit ideální podmínky pro jakoukoliv příležitost.</p>
+            </div>
+            
+            <div class="notice" id="notice">
+                <p><strong>Rádi bychom vás upozornili, že rezervace je možné bezplatně zrušit nejpozději v den cvičení do 12:00 hodin.</strong></p>
+            </div>
+            
+            <div class="cards" id="cards">
+                <div class="card">
+                    <i class="fas fa-id-card"></i>
+                    <span>MultiSport</span>
+                </div>
+                <div class="card">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Benefit Plus</span>
+                </div>
+                <div class="card">
+                    <i class="fas fa-address-card"></i>
+                    <span>Benefity.cz</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.instagram.com/sportcentrumfactory/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/SportcentrumFactory" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                
+            </div>
+            
+            <p>Rezervujte si svůj trénink ještě dnes<br>Tým Sportcentra FACTORY</p>
+            
+            <div class="copyright">
+                &copy; 2025 Sportcentrum FACTORY. Všechna práva vyhrazena. <br>
+                Web Vytvořen <a href="https://kejha-dev-moderni-weby.onrender.com/">Kejha.dev</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobilní menu
+        const hamburger = document.getElementById('hamburger');
+        const navList = document.getElementById('navList');
+        
+        hamburger.addEventListener('click', () => {
+            navList.classList.toggle('active');
+            hamburger.innerHTML = navList.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Hero slider
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + slides.length) % slides.length;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        // Nastavení automatického přehrávání
+        function startSlider() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        // Zastavení automatického přehrávání při interakci
+        function pauseSlider() {
+            clearInterval(slideInterval);
+        }
+
+        // Přidání event listenerů pro tečky
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const slideIndex = parseInt(this.getAttribute('data-slide'));
+                showSlide(slideIndex);
+                pauseSlider();
+                startSlider();
+            });
+        });
+
+        // Spuštění slideru
+        startSlider();
+
+        // Animace při scrollování
+        function animateOnScroll() {
+            const elements = [
+                { element: document.getElementById('openingHours'), offset: 100 },
+                { element: document.getElementById('contactCard1'), offset: 100 },
+                { element: document.getElementById('contactCard2'), offset: 100 },
+                { element: document.getElementById('description'), offset: 100 },
+                { element: document.getElementById('notice'), offset: 100 },
+                { element: document.getElementById('cards'), offset: 100 }
+            ];
+
+            elements.forEach(item => {
+                if (item.element) {
+                    const elementTop = item.element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementTop < windowHeight - item.offset) {
+                        item.element.classList.add('animated');
+                    }
+                }
+            });
+        }
+
+        // Spuštění animací při načtení a scrollování
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
