@@ -319,6 +319,11 @@
             background: var(--primary);
             bottom: 0;
             left: 0;
+            transition: var(--transition);
+        }
+
+        .opening-hours:hover h3:after {
+            width: 100px;
         }
 
         .hours-grid {
@@ -426,27 +431,26 @@
 
         .card {
             background: var(--gray);
-            padding: 15px 25px;
+            padding: 15px;
             border-radius: 2px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
             border: 1px solid var(--gray-light);
             transition: var(--transition);
+            min-height: 80px;
+            min-width: 150px;
         }
 
         .card:hover {
             border-color: var(--primary);
+            transform: translateY(-5px);
         }
 
-        .card i {
-            color: var(--primary);
-            font-size: 1.3rem;
-        }
-
-        .card span {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 0.9rem;
+        .card img {
+            max-height: 80px;
+            width: auto;
+            object-fit: contain;
         }
 
         /* Footer */
@@ -569,6 +573,15 @@
             .opening-hours, .contact-card {
                 padding: 25px 20px;
             }
+            
+            .card {
+                min-width: 120px;
+                padding: 10px;
+            }
+            
+            .card img {
+                max-height: 40px;
+            }
         }
 
         @media (max-width: 576px) {
@@ -586,14 +599,22 @@
             }
             
             .cards {
-                flex-direction: column;
-                align-items: center;
+                flex-direction: row;
+                justify-content: center;
+                gap: 10px;
             }
             
             .card {
-                width: 100%;
-                max-width: 300px;
-                justify-content: center;
+                width: auto;
+                min-width: 100px;
+                max-width: none;
+                flex: 1;
+                padding: 8px;
+            }
+            
+            .card img {
+                max-height: 35px;
+                max-width: 100%;
             }
         }
     </style>
@@ -602,7 +623,7 @@
     <!-- Header s navigací -->
     <header>
         <div class="container header-container">
-            <img src="images/logo.gif" alt="" class="logo">
+            <img src="images/logo.gif" alt="Sportcentrum FACTORY" class="logo">
             
             <button class="hamburger" id="hamburger">
                 <i class="fas fa-bars"></i>
@@ -661,28 +682,28 @@
             </div>
             
             <div class="opening-hours" id="openingHours">
-                <h3>Otevírací doba do 31.8.</h3>
+                <h3>Otevírací doba</h3>
                 <div class="hours-grid">
                     <span class="day">Po</span>
-                    <span>09:00 -  21:00</span>
+                    <span>09:00 - 21:00</span>
                     
                     <span class="day">Út</span>
-                    <span>09:00 -  21:00</span>
+                    <span>09:00 - 21:00</span>
                     
                     <span class="day">St</span>
-                    <span>09:00 -  21:00</span>
+                    <span>09:00 - 21:00</span>
                     
                     <span class="day">Čt</span>
-                    <span>09:00 -  21:00</span>
+                    <span>09:00 - 21:00</span>
                     
                     <span class="day">Pá</span>
-                    <span>09:00 -  21:00</span>
+                    <span>09:00 - 21:00</span>
                     
                     <span class="day">So</span>
-                    <span>     10:00 - 17:00</span>
+                    <span>10:00 - 17:00</span>
                     
                     <span class="day">Ne</span>
-                    <span>     10:00 - 17:00</span>
+                    <span>10:00 - 17:00</span>
                 </div>
             </div>
             
@@ -711,16 +732,13 @@
             
             <div class="cards" id="cards">
                 <div class="card">
-                    <i class="fas fa-id-card"></i>
-                    <span>MultiSport</span>
+                    <img src="images/multisport.png" alt="Multisport">
                 </div>
                 <div class="card">
-                    <i class="fas fa-credit-card"></i>
-                    <span>Benefit Plus</span>
+                    <img src="images/benefitplus.png" alt="Benefit Plus">
                 </div>
                 <div class="card">
-                    <i class="fas fa-address-card"></i>
-                    <span>Benefity.cz</span>
+                    <img src="images/benefity.webp" alt="Benefity">
                 </div>
             </div>
         </div>
