@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rezervace & Ceník - Sportcentrum FACTORY</title>
+    <title>Ceník - Sportcentrum FACTORY</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
     <meta name="description" content="Rezervujte si lekci jednoduše online, telefonicky nebo e-mailem. Zajistěte si místo na oblíbeném cvičení ještě dnes!">
@@ -206,10 +206,7 @@
         }
 
         .tabs {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 40px;
-            border-bottom: 1px solid var(--gray-light);
+            display: none; /* Skryjeme tabs, protože chceme ceník hned vidět */
         }
 
         .tab {
@@ -684,7 +681,7 @@
                 <li><a href="index.html">Domů</a></li>
                 <li><a href="services.html">Naše služby</a></li>
                 <li><a href="events.html">Akce</a></li>
-                <li><a href="reservation.html" class="active">Rezervace & ceník</a></li>
+                <li><a href="reservation.html" class="active">Ceník</a></li>
                 <li><a href="gallery.html">Galerie</a></li>
                 <li><a href="lectors.html">Lektoři</a></li>
                 <li><a href="contact.html">Kontakt</a></li>
@@ -695,7 +692,7 @@
     <!-- Hero sekce -->
     <section class="hero">
         <div class="hero-content">
-            <h1>Rezervace & Ceník</h1>
+            <h1>Ceník</h1>
             <p>Rezervujte si své lekce a prohlédněte si naše cenové nabídky</p>
         </div>
     </section>
@@ -704,69 +701,11 @@
     <section class="reservation-pricing-section">
         <div class="container">
             <div class="section-title">
-                <h2>Rezervační systém a ceník služeb</h2>
+                <h2>Ceník služeb</h2>
             </div>
             
-            <div class="tabs">
-                <button class="tab active" data-tab="reservation">Rezervace</button>
-                <button class="tab" data-tab="pricing">Ceník</button>
-            </div>
-            
-            <!-- Rezervační obsah -->
-            <div class="tab-content active" id="reservationContent">
-                <div class="reservation-container">
-                    <div class="login-form">
-                        <h3>Přihlášení</h3>
-                        <form>
-                            <div class="form-group">
-                                <label for="username">Uživatelské jméno:</label>
-                                <input type="text" id="username" name="username" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="password">Heslo:</label>
-                                <input type="password" id="password" name="password" required>
-                            </div>
-                            
-                            <div class="form-options">
-                                <div class="remember-me">
-                                    <input type="checkbox" id="remember" name="remember">
-                                    <label for="remember">Zapamatovat přihlášení</label>
-                                </div>
-                                
-                                <a href="#" class="forgot-password">Zapomněli jste heslo?</a>
-                            </div>
-                            
-                            <button type="submit" class="login-button">Přihlásit se</button>
-                            
-                            <div class="register-link">
-                                Nemáte účet? <a href="#">Registrace</a>
-                            </div>
-                        </form>
-                    </div>
-                    
-                    <div class="help-section">
-                        <h3>Nápověda</h3>
-                        <div class="help-content">
-                            <p>Rezervační systém vám umožní jednoduše si zamluvit vámi vybrané lekce ve Sportcentru Factory.</p>
-                            
-                            <ul class="help-steps">
-                                <li>Přihlaste se. Pokud nejste zaregistrováni, registrace <strong>zde</strong>.</li>
-                                <li>Po registraci obdržíte ve Sportcentru Factory zákaznickou kartu (na vaše jméno) pro dobíjení kreditu.</li>
-                                <li>Vyberte vámi zvolenou lekci (den a hodinu) a klikněte na <strong>REZERVOVAT</strong>.</li>
-                                <li>Potvrďte svoji rezervaci.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="reservation-notice">
-                    <p>Těšíme se na Vás, tým Sportcentra FACTORY.</p>
-                </div>
-            </div>
-            
-            <!-- Ceník obsah -->
-            <div class="tab-content" id="pricingContent">
+            <!-- Ceník obsah - zobrazí se ihned -->
+            <div class="tab-content active" id="pricingContent">
                 <div class="pricing-tables">
                     <div class="pricing-table">
                         <div class="pricing-header">
@@ -988,7 +927,7 @@
             
             <div class="copyright">
                 &copy; 2025 Sportcentrum FACTORY. Všechna práva vyhrazena. <br>
-                Web Vytvořen <a href="https://kejha-dev-portfolio.onrender.com">Kejha.dev</a>
+                Web Vytvořen <a href="https://kejhaweby.cz/">Kejha.dev</a>
             </div>
         </div>
     </footer>
@@ -1004,42 +943,6 @@
                 ? '<i class="fas fa-times"></i>' 
                 : '<i class="fas fa-bars"></i>';
         });
-
-        // Přepínání záložek
-        const tabs = document.querySelectorAll('.tab');
-        const tabContents = document.querySelectorAll('.tab-content');
-        
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                const target = tab.getAttribute('data-tab');
-                
-                // Odstranit aktivní třídu ze všech tabů a obsahů
-                tabs.forEach(t => t.classList.remove('active'));
-                tabContents.forEach(c => c.classList.remove('active'));
-                
-                // Přidat aktivní třídu na kliknutý tab a příslušný obsah
-                tab.classList.add('active');
-                document.getElementById(`${target}Content`).classList.add('active');
-            });
-        });
-
-        // Jednoduchá validace formuláře
-        const loginForm = document.querySelector('.login-form form');
-        if (loginForm) {
-            loginForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                const username = document.getElementById('username').value;
-                const password = document.getElementById('password').value;
-                
-                if (username && password) {
-                    alert('Přihlášení proběhlo úspěšně! Nyní budete přesměrováni na stránku rezervací.');
-                    // Zde by bylo přesměrování na stránku s rezervacemi
-                } else {
-                    alert('Prosím, vyplňte všechny povinné údaje.');
-                }
-            });
-        }
 
         // Animace při scrollování
         function animateOnScroll() {
